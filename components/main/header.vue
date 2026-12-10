@@ -1,71 +1,31 @@
 <script setup lang="ts">
-import { navbarData } from '../../data'
+import { navbarData } from '~/data'
 
-const colorMode = useColorMode()
-function onClick(val: string) {
-  colorMode.preference = val
-}
+const links = [
+  { to: '/#work', label: 'Work' },
+  { to: '/#experience', label: 'Experience' },
+  { to: '/blogs', label: 'Writing' },
+  { to: '/#contact', label: 'Contact' },
+]
 </script>
 
 <template>
-  <div class="py-5 border-b dark:border-gray-800  font-semibold">
-    <div class="flex px-6 container max-w-5xl justify-between mx-auto items-baseline ">
-      <ul class="flex items-baseline space-x-5">
-        <li class="text-base sm:text-2xl font-bold">
-          <NuxtLink to="/">
-            {{ navbarData.homeTitle }}
-          </NuxtLink>
-        </li>
-      </ul>
-      <ul class="flex items-center space-x-3 sm:space-x-6 text-sm sm:text-lg">
-        <li>
-          <NuxtLink to="/blogs">
-            Blogs
-          </NuxtLink>
-        </li>
-        <li>
-          <NuxtLink to="/categories">
-            Categories
-          </NuxtLink>
-        </li>
-        <li title="About Me">
-          <NuxtLink to="/about" aria-label="About me">
-            About
-          </NuxtLink>
-        </li>
-        <li>
-          <ClientOnly>
-            <button
-              v-if="colorMode.value === 'light'"
-              name="light-mode"
-              title="Light"
-              class="hover:scale-110 transition-all ease-out hover:cursor-pointer"
-              @click="onClick('dark')"
-            >
-              <Icon name="icon-park:moon" size="20" />
-            </button>
-            <button
-              v-if="colorMode.value === 'dark'"
-              name="dark-mode"
-              title="Dark"
-              class="hover:scale-110 transition-all ease-out hover:cursor-pointer"
-              @click="onClick('light')"
-            >
-              <Icon name="noto:sun" size="20" />
-            </button>
-            <template #fallback>
-              <!-- this will be rendered on server side -->
-              <Icon name="svg-spinners:180-ring" size="20" />
-            </template>
-          </ClientOnly>
-        </li>
-      </ul>
-    </div>
+  <div class="bar wrap">
+    <NuxtLink to="/" class="name">
+      {{ navbarData.homeTitle }}
+    </NuxtLink>
+    <nav aria-label="Main">
+      <NuxtLink v-for="l in links" :key="l.to" v-magnetic :to="l.to">
+        {{ l.label }}
+      </NuxtLink>
+    </nav>
   </div>
 </template>
 
-<style>
-.router-link-active .router-link-exact-active  {
-  @apply underline
-}
+<style scoped>
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:22px}
+.name{font:800 20px/1 var(--display);font-stretch:118%;letter-spacing:-.01em;text-decoration:none}
+nav{display:flex;gap:6px 22px;flex-wrap:wrap;font-weight:600;font-size:16px}
+nav a{text-decoration:none;padding:10px 0}
+nav a:hover{text-decoration:underline}
 </style>

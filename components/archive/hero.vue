@@ -3,19 +3,12 @@ import { blogsPage } from '~/data'
 </script>
 
 <template>
-  <div class="container mx-auto mb-5">
-    <div class="grid grid-cols-1 sm:grid-cols-2 items-center">
-      <div class="px-6">
-        <h1 class="text-black dark:text-zinc-300 font-semibold leading-tight text-4xl md:text-5xl my-5">
-          {{ blogsPage.title }}
-        </h1>
-        <p class="dark:text-zinc-300">
-          {{ blogsPage.description }}
-        </p>
-      </div>
-      <div class="px-6 justify-self-center">
-        <LogoDogpow />
-      </div>
-    </div>
+  <div class="wrap" style="padding-block: 48px 24px">
+    <h1 class="h-display" style="font-size: clamp(36px, 5vw, 60px); margin-bottom: 12px">
+      {{ blogsPage.title }}
+    </h1>
+    <p class="lede" style="color: var(--ink-2)">
+      {{ blogsPage.description }}
+    </p>
   </div>
 </template>

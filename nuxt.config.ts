@@ -4,13 +4,22 @@ import { navbarData, seoData } from './data'
 export default defineNuxtConfig({
   app: {
     head: {
-      charset: 'utf-16',
+      charset: 'utf-8',
       viewport: 'width=device-width,initial-scale=1',
       title: navbarData.homeTitle,
       titleTemplate: `%s - ${navbarData.homeTitle}`,
     },
-    pageTransition: { name: 'page', mode: 'out-in' },
-    layoutTransition: { name: 'layout', mode: 'out-in' },
+  },
+
+  // native view transitions: a project's title and preview travel from the card into its case study
+  experimental: {
+    viewTransition: true,
+  },
+
+  css: ['~/assets/css/site.css'],
+
+  routeRules: {
+    '/about': { redirect: { to: '/#experience', statusCode: 301 } },
   },
 
   sitemap: {
@@ -40,7 +49,7 @@ export default defineNuxtConfig({
 
   colorMode: {
     classSuffix: '',
-    preference: 'dark',
+    preference: 'light',
     fallback: 'light',
   },
 
