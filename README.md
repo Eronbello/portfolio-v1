@@ -1,20 +1,25 @@
-# Eron Bello's Blog
+# eron.vercel.app
 
-Welcome to my personal blog! I'm Eron Bello, a software engineer specializing in front-end development with Vue.js. Here, I share articles, tutorials, and insights on Vue.js, JavaScript, and related technologies.
+Portfolio of Eron Bello, senior full-stack engineer. It holds case studies of the AI products I built: what each one does, how it works and what it measured.
 
-## What You'll Find Here
+**Live:** https://eron.vercel.app
 
-- **Vue.js Tutorials**: From basics to advanced topics.
-- **Development Tips**: Best practices, design patterns, and helpful advice.
-- **Personal Projects**: Examples and walkthroughs of projects I've developed.
-- **Reflections and Experiences**: My thoughts on the industry and the future of technology.
+| Case study | About |
+| --- | --- |
+| [Meu Sócio](https://eron.vercel.app/work/meu-socio) | AI assistant for small businesses over WhatsApp, web and mobile; RAG with an evaluation set |
+| [Kamly](https://eron.vercel.app/work/kamly) | Product link to vertical video ad, on serverless GPU |
+| [Clipa](https://eron.vercel.app/work/clipa) | Long videos to vertical clips that keep the speaker in frame |
+| [Agent queue](https://eron.vercel.app/work/agent-queue) | Coding agents that take a GitHub issue to a deployed change |
 
-## About Me
+## Stack
 
-With over 5 years of experience, I focus on building modern, scalable web applications. If you're a Vue.js enthusiast or want to learn more about web development, this is the place for you!
+Nuxt 3 and Nuxt Content (case studies are Markdown in `content/work`), three.js, GSAP and Lenis for motion, native view transitions between a project card and its case study. Deployed on Vercel.
 
-## Contact
+## Run it
 
-- **Portfolio**: [eron.vercel.app](https://eron.vercel.app/)
-- **GitHub**: [github.com/Eronbello](https://github.com/Eronbello)
-- **Email**: eron.bello@gmail.com
+```bash
+npm install
+npm run dev
+```
+
+Case studies live in `content/work/*.md`; profile, experience and SEO data in `data/`.
