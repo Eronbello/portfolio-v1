@@ -33,7 +33,7 @@
     "vue-content-loader": "^2.0.1"
   },
   "engines": {
-    "node": "20.x"
+    "node": "24.x"
   },
   "dependencies": {
     "gsap": "^3.12.7",
