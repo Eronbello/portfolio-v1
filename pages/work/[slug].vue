@@ -18,6 +18,16 @@ useHead({
   title: item.name,
   meta: [{ name: 'description', content: item.line }],
 })
+// link previews (LinkedIn, Slack) read og:url, so each case study names its own page
+const url = `https://eron.vercel.app/work/${slug}`
+useSeoMeta({
+  ogUrl: url,
+  ogTitle: `${item.name}: case study by Eron Bello`,
+  ogDescription: item.line,
+  twitterUrl: url,
+  twitterTitle: `${item.name}: case study by Eron Bello`,
+  twitterDescription: item.line,
+})
 
 // the preview replays the pipeline once, then rests on the result
 const s = ref(9)
