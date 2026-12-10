@@ -28,6 +28,12 @@ useSeoMeta({
   twitterTitle: `${item.name}: case study by Eron Bello`,
   twitterDescription: item.line,
 })
+defineOgImageComponent('About', {
+  headline: 'Case study by Eron Bello',
+  title: item.name,
+  description: item.line,
+  link: '/eron.jpeg',
+})
 
 // the preview replays the pipeline once, then rests on the result
 const s = ref(9)
